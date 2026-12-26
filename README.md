@@ -1,2 +1,2 @@
-# mini-shell
-just a mini shell
+# Mini-Shell
+just a mini shell for my future project bigger thing..
