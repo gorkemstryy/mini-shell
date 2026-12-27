@@ -1,4 +1,5 @@
 #Mini-shell
+
 Hi this is a mini shell that works fine with some basic commands its like terminal/cmd
 it's my beginner project so its bad rn but i'll work on it to became one of the greatests.
 
