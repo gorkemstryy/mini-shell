@@ -3,7 +3,7 @@
 
     file @shell.cpp
 
-    author = Gorkem Sarac (sudo/gorkemstryy from github)
+    author = Sudo (sudo/gorkemstryy from github)
 ******************************************************************************/
 #include <cctype>
 #include <cstdlib>
@@ -11,12 +11,27 @@
 #include <string>
 #include <stdio.h>
 #include <filesystem>
+#include <arpa/inet.h>
+#include <cstring>
+#include <ifaddrs.h>
+#include <netinet/in.h>
+#include <sys/socket.h>
+
 
 using namespace std;
 namespace fs = std::filesystem;
 
-void command_ifconfig(){
+void command_clear(){
+  system("clear");
+}
 
+void command_ifconfig(const string& arg= ""){
+  if(arg=="/all"){
+    system("ifconfig -a 2>/dev/null || ip addr show");
+  }
+  else{
+    cout << "Invalid Option. Try: ifconfig or ifconfig /all\n";
+  }
 
 }
 
@@ -72,6 +87,21 @@ int main() {
             cin >> ip;
             command_ping(ip);
         }
+
+        else if (input == "ifconfig"){
+          string rest;
+          getline(cin, rest);
+
+          while(!rest.empty() && (rest.front()=='' || rest.front()=='\t')) rest.erase(rest.begin());
+          while (!rest.empty() && (rest.back() == ' ' || rest.back() == '\t' || rest.back() == '\r')) rest.pop_back();
+
+          command_ifconfig(rest);
+        }
+
+        else if(input == "clear"){
+          command_clear();
+        }
+
         else if (input == "exit") {
             break;
         }
